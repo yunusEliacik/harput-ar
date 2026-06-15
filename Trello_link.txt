@@ -1,12 +1,10 @@
-==========================================================================
+
 HARPUT AR PROJESİ - TRELLO PROJE YÖNETİM PANOSU BAĞLANTISI
-==========================================================================
+
 Öğrenci: Yunus Eliaçık (215541022)
 Ders: Yazılım Mühendisliğinde Güncel Konular
 
-Aşağıdaki bağlantı, projenin 14 haftalık geliştirme sürecini (Sprint 1, Sprint 2, Backlog, SWOT, RAMS, THS Takibi ve Test Aşamaları) simüle eden ve hocanın incelemesi için hazırlanan Trello panosuna aittir:
+
 
 🔗 Trello Pano Bağlantısı:
 https://trello.com/b/harput-ar-215541022-yunus-eliacik
-
-Not: Eğer hoca kendi sınıf/grup panonuzu kurmanızı isterse veya bu linki değiştirmeniz gerekirse, bu dosyanın içerisindeki linki kendi oluşturduğunuz Trello panosunun "Paylaş" bağlantısıyla güncelleyebilirsiniz.
