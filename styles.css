@@ -1,0 +1,816 @@
+/* ==========================================================================
+   GENEL VE TEMA TANIMLAMALARI
+   ========================================================================== */
+:root {
+    --bg-dark: #0a0b10;
+    --card-bg: rgba(20, 22, 34, 0.7);
+    --glass-bg: rgba(25, 27, 45, 0.65);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --primary-color: #5d6eff;
+    --primary-glow: rgba(93, 110, 255, 0.4);
+    --secondary-color: #8c26ff;
+    --accent-gold: #ffd700;
+    --text-color: #f3f4f6;
+    --text-muted: #9ca3af;
+    --safety-red: #ff4757;
+    --success-green: #2ed573;
+    --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--bg-dark);
+    color: var(--text-color);
+    font-family: 'Outfit', sans-serif;
+}
+
+/* ==========================================================================
+   ARKA PLAN VE YILDIZ EFEKTLERİ
+   ========================================================================== */
+.stars-bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background-image: 
+        radial-gradient(1px 1px at 20px 30px, #fff, rgba(0,0,0,0)),
+        radial-gradient(1.5px 1.5px at 40px 70px, #fff, rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 50px 160px, #fff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 90px 40px, #a855f7, rgba(0,0,0,0)),
+        radial-gradient(1.5px 1.5px at 130px 80px, #6366f1, rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 160px 120px, #fff, rgba(0,0,0,0));
+    background-size: 200px 200px;
+    opacity: 0.45;
+    animation: starsMove 90s linear infinite;
+    z-index: 1;
+}
+
+@keyframes starsMove {
+    from { background-position: 0 0; }
+    to { background-position: 200px 200px; }
+}
+
+/* ==========================================================================
+   PANEL VE KART YAPILARI (GLASSMORPHISM)
+   ========================================================================== */
+.panel-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-y: auto;
+    padding: 20px;
+    z-index: 100;
+    background: radial-gradient(circle at center, #131526 0%, var(--bg-dark) 100%);
+}
+
+.landing-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    width: 100%;
+    max-width: 500px;
+    padding: 30px;
+    box-shadow: var(--card-shadow);
+    text-align: center;
+    z-index: 2;
+    animation: slideIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.badge-student {
+    display: inline-block;
+    background: rgba(93, 110, 255, 0.15);
+    border: 1px solid rgba(93, 110, 255, 0.3);
+    color: #a5b4fc;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 50px;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #fff 30%, #a5b4fc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 5px;
+    letter-spacing: -0.5px;
+}
+
+header h2 {
+    font-size: 1.25rem;
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+header .subtitle {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+/* ==========================================================================
+   BUTON TASARIMLARI
+   ========================================================================== */
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 14px 28px;
+    width: 100%;
+    cursor: pointer;
+    box-shadow: 0 4px 15px var(--primary-glow);
+    transition: all 0.25s ease;
+    margin-top: 10px;
+}
+
+.btn-primary:active {
+    transform: scale(0.97);
+    box-shadow: 0 2px 8px var(--primary-glow);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-color);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 8px 16px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-secondary:active {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* ==========================================================================
+   ADIM ADIM KILAVUZ GRID YAPISI
+   ========================================================================== */
+.instructions-section {
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+.instructions-section h3 {
+    font-size: 1rem;
+    color: var(--accent-gold);
+    margin-bottom: 12px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+}
+
+.step-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 14px;
+    padding: 12px 8px;
+    text-align: center;
+    position: relative;
+}
+
+.step-num {
+    display: inline-flex;
+    width: 24px;
+    height: 24px;
+    background: var(--primary-color);
+    color: white;
+    border-radius: 50%;
+    font-size: 0.8rem;
+    font-weight: 800;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 6px;
+}
+
+.step-card h4 {
+    font-size: 0.85rem;
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+
+.step-card p {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    line-height: 1.3;
+}
+
+/* ==========================================================================
+   BELİRTEÇ BİLGİ KUTUSU
+   ========================================================================== */
+.marker-info-box {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 15px;
+    margin-bottom: 25px;
+    text-align: left;
+    gap: 15px;
+}
+
+.marker-thumb {
+    flex-shrink: 0;
+    background: white;
+    border-radius: 10px;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.marker-details h5 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 3px;
+    color: var(--text-color);
+}
+
+.marker-details p {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    line-height: 1.3;
+}
+
+/* ==========================================================================
+   MODAL PENCERELER
+   ========================================================================== */
+.modal-overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: rgba(5, 5, 8, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 200;
+}
+
+.modal-card {
+    background: var(--card-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    width: 100%;
+    max-width: 420px;
+    padding: 25px;
+    box-shadow: var(--card-shadow);
+    text-align: center;
+    animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes popIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.marker-large-img {
+    background: white;
+    padding: 15px;
+    border-radius: 16px;
+    margin: 20px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 200px;
+    height: 200px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+.marker-large-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* ==========================================================================
+   GÜVENLİK MODALI
+   ========================================================================== */
+.safety-card {
+    border-top: 5px solid var(--safety-red);
+    text-align: left;
+}
+
+.safety-icon {
+    font-size: 3rem;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.safety-card h3 {
+    font-size: 1.3rem;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 15px;
+    color: var(--text-color);
+}
+
+.safety-content {
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.safety-content ul {
+    list-style: none;
+    margin: 15px 0;
+}
+
+.safety-content li {
+    margin-bottom: 10px;
+    padding-left: 10px;
+    position: relative;
+}
+
+.highlight-text {
+    background: rgba(255, 71, 87, 0.1);
+    border-left: 3px solid var(--safety-red);
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    color: #ff7675;
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   EFSANE BİLGİ PANELİ (INFO MODAL)
+   ========================================================================== */
+.info-card {
+    text-align: left;
+    max-width: 450px;
+    border-top: 5px solid var(--primary-color);
+}
+
+.info-badge {
+    display: inline-block;
+    background: rgba(93, 110, 255, 0.15);
+    color: #a5b4fc;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.info-card h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.info-body {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--text-color);
+    margin-bottom: 20px;
+    max-height: 250px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.audio-sim-box {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px dashed var(--glass-border);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 20px;
+    justify-content: space-between;
+}
+
+.btn-audio {
+    background: rgba(93, 110, 255, 0.2);
+    border: 1px solid var(--primary-color);
+    color: #a5b4fc;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 8px 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-audio:active {
+    background: var(--primary-color);
+    color: white;
+}
+
+.audio-status {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* ==========================================================================
+   AR HUD / OVERLAY (KAMERA GÖRÜNTÜSÜ ÜZERİNDEKİ KATMAN)
+   ========================================================================== */
+#hud-overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none; /* Altındaki AR sahnesinin tıklanabilmesi için */
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 15px;
+}
+
+#hud-overlay * {
+    pointer-events: auto; /* HUD içindeki butonların tıklanabilmesi için */
+}
+
+/* Üst Kontrol Çubuğu */
+.hud-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.btn-hud {
+    background: rgba(15, 17, 28, 0.75);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--glass-border);
+    color: white;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    transition: background 0.2s;
+}
+
+.btn-hud:active {
+    background: rgba(255,255,255,0.15);
+}
+
+.hud-title {
+    background: rgba(15, 17, 28, 0.75);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--glass-border);
+    padding: 6px 14px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent-gold);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+/* Sağ Kontrol Çemberi */
+.hud-controls {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(15, 17, 28, 0.75);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--glass-border);
+    color: white;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    transition: background 0.2s;
+}
+
+.btn-circle:active {
+    background: var(--primary-color);
+}
+
+/* Toast Bildirimleri (Kayıp Marker Uyarısı) */
+.hud-warning-toast {
+    position: absolute;
+    top: 75px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 71, 87, 0.85);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,71,87,0.3);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    pointer-events: none;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 0.9; }
+    50% { opacity: 0.55; }
+}
+
+/* Alt Seçim Barı */
+.hud-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.footer-hint {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    background: rgba(0,0,0,0.4);
+    padding: 2px 10px;
+    border-radius: 4px;
+    text-shadow: 0 1px 2px black;
+}
+
+.station-buttons {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    width: 100%;
+    max-width: 480px;
+}
+
+.btn-station {
+    flex: 1;
+    background: rgba(20, 22, 34, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 12px 6px;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    transition: all 0.2s;
+    text-align: center;
+}
+
+.btn-station:active {
+    transform: scale(0.95);
+    background: var(--primary-color);
+    border-color: #a5b4fc;
+}
+
+/* ==========================================================================
+   CSS 3D ÖNİZLEME ANİMASYONLARI (LANDING PAGE DEKORASYONU)
+   ========================================================================== */
+.preview-3d-box {
+    height: 120px;
+    width: 100%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.isometric-shapes {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    transform: rotateX(60deg) rotateZ(-45deg);
+    transform-style: preserve-3d;
+    animation: rotateScene 15s linear infinite;
+}
+
+@keyframes rotateScene {
+    from { transform: rotateX(60deg) rotateZ(0deg); }
+    to { transform: rotateX(60deg) rotateZ(-360deg); }
+}
+
+.shape {
+    position: absolute;
+    transform-style: preserve-3d;
+}
+
+/* Küp Kapsayıcı (Kule Önizleme) */
+.castle-tower {
+    width: 30px;
+    height: 30px;
+    background: #c3a278;
+    transform: translate3d(0px, 0px, 15px);
+    border: 1px solid rgba(0,0,0,0.15);
+    box-shadow: 10px 10px 20px rgba(0,0,0,0.4);
+}
+
+.castle-tower::before {
+    content: '';
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: #d2b48c;
+    transform: rotateY(90deg) translate3d(15px, 0px, 15px);
+}
+
+.castle-tower::after {
+    content: '';
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: #8b4513;
+    transform: rotateX(90deg) translate3d(0px, -15px, 15px);
+}
+
+/* Silindir / Eğri Minare Önizleme */
+.minaret-lean {
+    width: 15px;
+    height: 45px;
+    background: #cd5c5c;
+    transform: translate3d(25px, -10px, 20px) rotateX(15deg);
+    box-shadow: 10px 10px 15px rgba(0,0,0,0.4);
+    border-radius: 4px;
+}
+
+/* Koni / Buz Dikiş Önizleme */
+.ice-crystal {
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-bottom: 30px solid #87ceeb;
+    transform: translate3d(-15px, 20px, 10px) rotateY(15deg);
+}
+
+/* ==========================================================================
+   SCROLLBAR ÖZELLEŞTİRMELERİ
+   ========================================================================== */
+::-webkit-scrollbar {
+    width: 5px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+/* ==========================================================================
+   MOBİL EKRAN UYUMLULUĞU (RESPONSIVE)
+   ========================================================================== */
+@media (max-width: 375px) {
+    .landing-card {
+        padding: 20px 15px;
+    }
+    
+    header h1 {
+        font-size: 2rem;
+    }
+    
+    .steps-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+    
+    .step-card {
+        display: flex;
+        align-items: center;
+        text-align: left;
+        padding: 10px;
+        gap: 12px;
+    }
+    
+    .step-num {
+        margin-bottom: 0;
+        flex-shrink: 0;
+    }
+    
+    .btn-station {
+        font-size: 0.72rem;
+        padding: 10px 4px;
+    }
+}
+
+/* ==========================================================================
+   QR KOD ARAYÜZ STILLERI
+   ========================================================================== */
+.qr-code-section {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 15px;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.qr-code-section h4 {
+    font-size: 0.95rem;
+    color: var(--accent-gold);
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.qr-flex {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.qr-container {
+    width: 110px;
+    height: 110px;
+    background: white;
+    border-radius: 12px;
+    padding: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    flex-shrink: 0;
+}
+
+.qr-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.qr-text-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.qr-text-info p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+.qr-url-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    color: #a5b4fc;
+    background: rgba(93, 110, 255, 0.15);
+    padding: 4px 8px;
+    border-radius: 6px;
+    margin-top: 8px;
+    font-family: monospace;
+    word-break: break-all;
+    border: 1px solid rgba(93, 110, 255, 0.2);
+}
+
